@@ -1,0 +1,205 @@
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/npm/@wbc-ui/chart2/logo/chart2.svg" alt="@wbc-ui/chart2" width="220" style="max-width: 100%;"/>
+</p>
+
+<p align="center">
+  <strong>Charts as Data. Vue 2. ECharts.</strong><br/>
+  <em>Pass a plain object — <code>{ Jan: 120, Feb: 200 }</code> — and get an Apache ECharts visualization. Simple key-values, typed data, full configs, GeoJSON, or a remote URL. Ship a chart in seconds, not a config file.</em>
+</p>
+
+<p align="center">
+<a href="https://www.npmjs.com/package/@wbc-ui/chart2"><img src="https://img.shields.io/npm/v/@wbc-ui/chart2?color=1976D2" alt="npm"></a>
+<a href="https://www.npmjs.com/package/@wbc-ui/chart2?activeTab=versions"><img src="https://img.shields.io/npm/dm/@wbc-ui/chart2?color=1976D2" alt="downloads"></a>
+<a href="https://github.com/wbc-ui/chart2/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@wbc-ui/chart2?color=blue" alt="license"></a>
+<a href="https://vuejs.org"><img src="https://img.shields.io/badge/vue-2.7%2B-42b883" alt="vue"></a>
+</p>
+
+<p align="center">
+  <a href="https://chart2.wbc-ui.com">📘 Docs</a> ·
+  <a href="https://github.com/wbc-ui/chart2">🐙 GitHub</a> ·
+  <a href="https://chart2.wbc-ui.com">▶️ Playground</a> ·
+  <a href="https://wbc-ui.com">💎 Pro</a>
+</p>
+
+---
+
+## Why?
+
+**@wbc-ui/chart2** wraps [Apache ECharts](https://echarts.apache.org/) so you stop hand-writing chart configs. The `src` prop is polymorphic — pass the simplest thing that describes your data and the component infers the rest.
+
+### Write a chart in one line
+
+```html
+<!-- Before: xAxis/yAxis/series boilerplate. After: key → value. -->
+<WBChart :src="{ Q1: 120, Q2: 200, Q3: 150, Q4: 80 }" style="height: 350px;" />
+```
+
+### Type it when you want a specific shape
+
+```html
+<WBChart :src="{ type: 'pie', data: { Direct: 335, Email: 310, Ads: 234 } }" style="height: 400px;" />
+```
+
+### Or hand it a full ECharts config when you need full control
+
+```html
+<WBChart :src="fullEchartsOptions" style="height: 400px;" />
+```
+
+> **One component. One `<WBChart>` tag.** Simple data or full config — the same prop. Everything is data.
+
+---
+
+## What is @wbc-ui/chart2?
+
+A **Vue 2.7+ component** — `<WBChart>` — that turns data into an ECharts visualization. Works standalone or as a plugin inside the `@wbc-ui/core2` (WBC) ecosystem.
+
+| Surface | Role |
+|---|---|
+| `<WBChart :src="...">` | The renderer — detects the input shape and builds the ECharts option |
+| `src` (polymorphic) | Full config · simple key-value · typed `{ type, data }` · GeoJSON · URL · local/served file |
+| `theme` | ECharts theme name or custom theme object |
+| `wbcObj` | WBC wrapper config (card, title, caption…) when used inside `@wbc-ui/core2` |
+
+`src` accepts: a full ECharts options object, a simple `{ label: value }` map (→ bar chart), a typed `{ type: 'pie'|'line'|'scatter'|…, data }`, GeoJSON (auto-mapped), an `http(s)` URL, a local `./file.json` (via `require.context`), or a served `/file.json`. Auto-resizes via `ResizeObserver`.
+
+**Who's it for?** Dashboards, analytics views, reports, and any app that needs charts without per-chart config boilerplate.
+
+---
+
+## Teasing Examples
+
+### Level 1 — Key-value → bar chart
+```html
+<WBChart :src="{ Mon: 120, Tue: 200, Wed: 150, Thu: 80, Fri: 70 }" style="height: 350px;" />
+```
+
+### Level 2 — Typed data
+```html
+<WBChart :src="{ type: 'line', data: { Jan: 820, Feb: 932, Mar: 901, Apr: 934 } }" style="height: 350px;" />
+```
+
+### Level 3 — Inside a WBC tree, styled
+```html
+<WBC :item="{
+  comp: 'WBChart',
+  options: {
+    style: { height: '400px' },
+    props: {
+      src: { type: 'pie', data: { Chrome: 60, Firefox: 20, Safari: 15, Edge: 5 } },
+      wbcObj: { default_0: '<~VCard,blue lighten-5 pa-4>', default_1: 'h3__Browser share|blue darken-1' }
+    }
+  }
+}" />
+```
+
+---
+
+## 🚀 Try it in 30 seconds
+
+```bash
+# Live interactive lab — paste any data, see the chart render
+open https://chart2.wbc-ui.com
+```
+
+> Explore every input shape at **[chart2.wbc-ui.com](https://chart2.wbc-ui.com)** — paste data, switch chart types, copy the snippet back to your project.
+
+---
+
+## Installation
+
+### Prerequisites
+
+- **Node.js** ≥ 18 · **Vue 2.7.x** (Vue 3 tracked as `@wbc-ui/chart3`)
+- **[`echarts`](https://www.npmjs.com/package/echarts)** ≥ 5 (the charting engine)
+- **[`@wbc-ui/core2`](https://www.npmjs.com/package/@wbc-ui/core2)** — optional; only needed for `wbcObj` wrapping / local-file loading
+
+### npm (recommended)
+
+```bash
+npm install @wbc-ui/chart2 echarts
+
+# Peer dependencies — install once per project
+npm install vue@^2.7.16
+# Optional, for WBC integration:
+npm install @wbc-ui/core2
+```
+
+### Yarn / pnpm
+
+```bash
+yarn add @wbc-ui/chart2 echarts vue@^2.7.16
+pnpm add @wbc-ui/chart2 echarts vue@^2.7.16
+```
+
+### Vue 2 plugin registration
+
+```javascript
+// main.js
+import Vue from 'vue';
+import WBChartPlugin from '@wbc-ui/chart2';
+Vue.use(WBChartPlugin);
+// Optional — register @wbc-ui/core2 first for wbcObj + local-file loading:
+// import wbcCore from '@wbc-ui/core2';
+// Vue.use(wbcCore, { context: require.context('./src', true, /\.json$/) });
+// Use <WBChart :src="..."> anywhere in your app.
+```
+
+### Troubleshooting common install errors
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Chart doesn't render | No height on the element | ECharts needs a height: `style="height: 400px;"`. |
+| `Cannot find module 'echarts'` | `echarts` is a peer dep, not bundled | `npm install echarts@^5`. |
+| `WBC is not registered` (using `wbcObj`) | `@wbc-ui/core2` not registered | `Vue.use(wbcCore)` before `Vue.use(WBChartPlugin)`. |
+| Local `./file.json` won't load | `require.context` not provided to core2 | `Vue.use(wbcCore, { context: require.context('./src', true, /\.json$/) })`. |
+
+For worked examples, see [chart2.wbc-ui.com](https://chart2.wbc-ui.com).
+
+---
+
+## 💎 Free vs Pro
+
+> **`@wbc-ui/chart2` is open-source and a complete charting component today** — every input shape, all ECharts chart types, themes, responsive resize, and WBC integration are free. The Pro lane follows the same open-core tiering as the underlying [`@wbc-ui/core2`](https://www.npmjs.com/package/@wbc-ui/core2) engine.
+
+| Capability | Free | Pro |
+|---|---|---|
+| Polymorphic `src` (config / KV / typed / GeoJSON / URL / file) | ✅ Full | ✅ Full |
+| All ECharts chart types + themes + responsive resize | ✅ Full | ✅ Full |
+| WBC integration (`wbcObj`) | ✅ | ✅ |
+| Depth / item caps on the rendered WBC tree | core2 free caps | ∞ (via core2 Pro) |
+| Advanced engine hooks & headless extraction | — | ✅ (via core2 Pro) |
+
+👉 **[Compare in detail →](https://wbc-ui.com/free-vs-pro)** · **[Buy Pro →](https://wbc-ui.com/pricing)**
+
+---
+
+## 🌐 Ecosystem
+
+`@wbc-ui/chart2` is a sibling package in the **@wbc-ui** monorepo. Every package is published to npm and shares the same versioning line.
+
+| Package | What it adds | Status |
+|---|---|---|
+| [`@wbc-ui/core2`](https://www.npmjs.com/package/@wbc-ui/core2) | "UI as Data" engine — the foundation | 🟢 GA |
+| [`@wbc-ui/code2`](https://www.npmjs.com/package/@wbc-ui/code2) | JSON-driven code editor + live run | 🟢 GA |
+| **[`@wbc-ui/chart2`](https://www.npmjs.com/package/@wbc-ui/chart2)** | **ECharts integration** *(this package)* | 🟢 GA |
+| [`@wbc-ui/dataviewer2`](https://www.npmjs.com/package/@wbc-ui/dataviewer2) | JSON / data-table explorer | 🟢 GA |
+| [`@wbc-ui/latex2`](https://www.npmjs.com/package/@wbc-ui/latex2) | LaTeX math rendering | 🟢 GA |
+| [`@wbc-ui/mermaid2`](https://www.npmjs.com/package/@wbc-ui/mermaid2) | Diagram-as-code rendering | 🟢 GA |
+| [`@wbc-ui/alert2`](https://www.npmjs.com/package/@wbc-ui/alert2) | Notification / toast system | 🟢 GA |
+| [`@wbc-ui/press2`](https://www.npmjs.com/package/@wbc-ui/press2) | Markdown-driven docs engine | 🟢 GA |
+
+---
+
+## Build artifacts
+
+| Format | File |
+|---|---|
+| ESM | `dist/chart2.es.js` |
+| UMD | `dist/chart2.umd.js` |
+
+---
+
+## 📄 License
+
+MIT © [Wissem Boughamoura](https://github.com/wissemb11) · [wi-bg.com](https://www.wi-bg.com) · [wbc-ui.com](https://wbc-ui.com)
