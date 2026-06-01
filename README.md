@@ -15,10 +15,22 @@
 </p>
 
 <p align="center">
-  <a href="https://chart2.wbc-ui.com">📘 Docs</a> ·
+  <a href="https://chart2.wbc-ui.com">📘 Docs & Playground</a> ·
   <a href="https://github.com/wbc-ui/chart2">🐙 GitHub</a> ·
   <a href="https://chart2.wbc-ui.com">▶️ Playground</a> ·
   <a href="https://wbc-ui.com">💎 Pro</a>
+</p>
+
+<p align="center">
+  <img src="./assets/hero-data-charts.webp"
+       alt="@wbc-ui/chart2 — data-driven charts powered by Apache ECharts"
+       width="780"/>
+</p>
+
+<p align="center">
+  <img src="./assets/mermaid-architecture.png"
+       alt="Architecture diagram"
+       width="680"/>
 </p>
 
 ---
@@ -67,7 +79,7 @@ A **Vue 2.7+ component** — `<WBChart>` — that turns data into an ECharts vis
 
 ---
 
-## Teasing Examples
+## Usage Examples
 
 ### Level 1 — Key-value → bar chart
 ```html
@@ -155,6 +167,23 @@ Vue.use(WBChartPlugin);
 | Local `./file.json` won't load | `require.context` not provided to core2 | `Vue.use(wbcCore, { context: require.context('./src', true, /\.json$/) })`. |
 
 For worked examples, see [chart2.wbc-ui.com](https://chart2.wbc-ui.com).
+
+---
+
+## ⚡ The Component Under the Hood
+
+<details>
+<summary>Mermaid diagram (interactive fallback)</summary>
+<p align="center">
+  <img src="./assets/mermaid-under-the-hood.png"
+       alt="Component architecture"
+       width="680"/>
+</p>
+</details>
+
+- **Polymorphic inference**: `src` is analyzed at runtime. Simple KV pairs become bar charts, structured objects map to specific types, and full configs pass through.
+- **Auto-fetching**: Pass a URL or relative JSON file, and the component fetches and parses it asynchronously.
+- **Responsive by default**: Integrated `ResizeObserver` automatically redraws the chart when the container bounds change.
 
 ---
 
