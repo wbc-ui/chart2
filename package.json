@@ -1,30 +1,79 @@
 {
-  "name": "@wbc-ui/chart2",
-  "version": "1.0.0-r16",
-  "main": "dist/chart2.umd.js",
-  "module": "dist/chart2.es.js",
+  "name": "@wbc-ui/chart",
+  "version": "3.0.0-rc.2",
+  "description": "Source-first Apache ECharts component for Vue 3 with object, remote JSON, GeoJSON, and optional WBC composition",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": true,
+  "author": "Wissem Boughamoura",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "pretest": "npm run build",
+    "check:dist": "node tools/check_dist_freshness.mjs",
+    "prepublishOnly": "npm test && npm run check:dist",
+    "test": "vitest run"
+  },
+  "main": "./dist/chart3.umd.cjs",
+  "module": "./dist/chart3.es.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/chart3.es.js",
+      "require": "./dist/chart3.umd.cjs"
+    }
+  },
   "files": [
     "dist",
+    "types/index.d.ts",
     "README.md",
     "LICENSE",
-    "logo/"
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "MIGRATION.md"
   ],
-  "publishConfig": {
-    "access": "public",
-    "tag": "next"
-  },
   "peerDependencies": {
-    "echarts": "^5.5.0",
-    "vue": "^2.7.16",
-    "vue-echarts": "^6.0.0",
-    "@wbc-ui/core2": "1.0.0-r16"
+    "@wbc-ui/core": "^3.0.0-rc.1",
+    "echarts": "^6.1.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@wbc-ui/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "echarts": "^6.1.0",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "@vue/test-utils": "^2.4.6",
+    "acorn": "^8.17.0",
+    "acorn-walk": "^8.3.5",
+    "cross-env": "^7.0.3",
+    "vite": "^6.0.0",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
+    "vitest": "^3.0.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wbc-ui/chart2.git"
+    "url": "git+https://github.com/wbc-ui/chart.git"
   },
-  "homepage": "https://github.com/wbc-ui/chart2#readme",
+  "homepage": "https://chart.wbc-ui.com",
   "bugs": {
-    "url": "https://github.com/wbc-ui/chart2/issues"
+    "url": "https://github.com/wbc-ui/chart/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "echarts",
+    "charts",
+    "visualization",
+    "geojson",
+    "wbc-ui"
+  ],
+  "engines": {
+    "node": ">=18"
   }
 }

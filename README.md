@@ -1,120 +1,198 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/npm/@wbc-ui/chart2/logo/chart2.svg" alt="@wbc-ui/chart2" width="220" style="max-width: 100%;"/>
+  <strong>WBChart · Source-first Apache ECharts for Vue 3</strong><br/>
+  <em>Objects, remote JSON and GeoJSON in. Responsive charts out. The complete ECharts option API remains available.</em>
 </p>
 
 <p align="center">
-  <strong>Charts as Data. Vue 2. ECharts.</strong><br/>
-  <em>Pass a plain object — <code>{ Jan: 120, Feb: 200 }</code> — and get an Apache ECharts visualization. Simple key-values, typed data, full configs, GeoJSON, or a remote URL. Ship a chart in seconds, not a config file.</em>
-</p>
-
-<p align="center">
-<a href="https://www.npmjs.com/package/@wbc-ui/chart2"><img src="https://img.shields.io/npm/v/@wbc-ui/chart2?color=1976D2" alt="npm"></a>
-<a href="https://www.npmjs.com/package/@wbc-ui/chart2?activeTab=versions"><img src="https://img.shields.io/npm/dm/@wbc-ui/chart2?color=1976D2" alt="downloads"></a>
-<a href="https://github.com/wbc-ui/chart2/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@wbc-ui/chart2?color=blue" alt="license"></a>
-<a href="https://vuejs.org"><img src="https://img.shields.io/badge/vue-2.7%2B-42b883" alt="vue"></a>
-</p>
-
-<p align="center">
-  <a href="https://chart2.wbc-ui.com">📘 Docs & Playground</a> ·
-  <a href="https://github.com/wbc-ui/chart2">🐙 GitHub</a> ·
-  <a href="https://chart2.wbc-ui.com">▶️ Playground</a> ·
-  <a href="https://wbc-ui.com">💎 Pro</a>
-</p>
-
-<p align="center">
-  <img src="./assets/hero-data-charts.webp"
-       alt="@wbc-ui/chart2 — data-driven charts powered by Apache ECharts"
-       width="780"/>
-</p>
-
-<p align="center">
-  <img src="./assets/mermaid-architecture.png"
-       alt="Architecture diagram"
-       width="680"/>
+<a href="https://www.npmjs.com/package/@wbc-ui/chart/v/3.0.0-rc.1"><img src="https://img.shields.io/badge/npm-3.0.0--rc.1-1976D2" alt="npm version"></a>
+<img src="https://img.shields.io/badge/license-MIT-blue" alt="license">
+<img src="https://img.shields.io/badge/vue-3.5%2B-42b883" alt="vue">
+<a href="https://chart.wbc-ui.com"><img src="https://img.shields.io/badge/docs-Interactive_Lab-0F766E" alt="documentation"></a>
 </p>
 
 ---
 
-## Why?
+> **Release candidate:** `3.0.0-rc.1` is ready for public evaluation. Review
+> the [release gates](https://chart.wbc-ui.com/release/readiness) before adopting
+> it as an unreviewed production dependency.
 
-**@wbc-ui/chart2** wraps [Apache ECharts](https://echarts.apache.org/) so you stop hand-writing chart configs. The `src` prop is polymorphic — pass the simplest thing that describes your data and the component infers the rest.
+WBChart is a source-first Apache ECharts component for Vue 3 that turns objects,
+remote JSON and GeoJSON into responsive charts while preserving the complete
+ECharts option API. It works as a standalone Vue component. Optional
+`@wbc-ui/core` integration adds declarative layout composition later, without
+changing the first-use path.
 
-### Write a chart in one line
+## Quick start
 
-```html
-<!-- Before: xAxis/yAxis/series boilerplate. After: key → value. -->
-<WBChart :src="{ Q1: 120, Q2: 200, Q3: 150, Q4: 80 }" style="height: 350px;" />
+```bash
+npm install @wbc-ui/chart echarts vue
 ```
 
-### Type it when you want a specific shape
+```js
+import { createApp } from 'vue';
+import WBChart from '@wbc-ui/chart';
+import App from './App.vue';
 
-```html
-<WBChart :src="{ type: 'pie', data: { Direct: 335, Email: 310, Ads: 234 } }" style="height: 400px;" />
+createApp(App).use(WBChart).mount('#app');
 ```
 
-### Or hand it a full ECharts config when you need full control
-
-```html
-<WBChart :src="fullEchartsOptions" style="height: 400px;" />
+```vue
+<WBChart :src="{ Mon: 120, Tue: 200, Wed: 150 }" />
 ```
 
-> **One component. One `<WBChart>` tag.** Simple data or full config — the same prop. Everything is data.
+That is the complete first chart: no axis or series scaffolding is required.
 
----
+**Next:** [Interactive Lab](https://chart.wbc-ui.com/demo/lab) ·
+[Examples](https://chart.wbc-ui.com/demo/cases) ·
+[API](https://chart.wbc-ui.com/api) ·
+[Migration](https://chart.wbc-ui.com/release/migration)
 
-## What is @wbc-ui/chart2?
+## Why WBChart?
 
-A **Vue 2.7+ component** — `<WBChart>` — that turns data into an ECharts visualization. Works standalone or as a plugin inside the `@wbc-ui/core2` (WBC) ecosystem.
+### Start with plain data
 
-| Surface | Role |
+```vue
+<WBChart :src="{ Mon: 120, Tue: 200, Wed: 150 }" />
+```
+
+WBChart resolves a sensible chart. No axis wiring or series scaffolding.
+
+### Point it at a file or a URL
+
+```vue
+<WBChart src="./sales.json" />
+<WBChart src="https://api.example.com/metrics" />
+```
+
+`src` accepts an object, a JSON string, a GeoJSON object, or a URL to fetch — resolution happens inside the component.
+
+### Or hand it a full ECharts config when you need control
+
+```vue
+<WBChart :options="{
+  title: { text: 'Sales Overview' },
+  xAxis: { type: 'category', data: ['Mon','Tue','Wed','Thu','Fri'] },
+  yAxis: { type: 'value' },
+  series: [{ type: 'bar', data: [120, 200, 150, 80, 70] }]
+}" />
+```
+
+`options` is passed through to **Apache ECharts** unchanged. Nothing is abstracted away from you.
+
+## Choose it deliberately
+
+| Choose | When it fits best |
 |---|---|
-| `<WBChart :src="...">` | The renderer — detects the input shape and builds the ECharts option |
-| `src` (polymorphic) | Full config · simple key-value · typed `{ type, data }` · GeoJSON · URL · local/served file |
-| `theme` | ECharts theme name or custom theme object |
-| `wbcObj` | WBC wrapper config (card, title, caption…) when used inside `@wbc-ui/core2` |
+| **WBChart** | Remote JSON, GeoJSON, source-first defaults, full ECharts options, or optional WBC composition matter |
+| **Vue ECharts** | Modular ECharts imports, mature smart-update behavior, and the largest Vue/ECharts wrapper ecosystem are the priority |
+| **vue-chartjs** | The application needs conventional lightweight Chart.js charts and typed chart components |
+| **Direct ECharts** | The application deliberately owns initialization, updates, resizing, loading, and disposal |
 
-`src` accepts: a full ECharts options object, a simple `{ label: value }` map (→ bar chart), a typed `{ type: 'pie'|'line'|'scatter'|…, data }`, GeoJSON (auto-mapped), an `http(s)` URL, a local `./file.json` (via `require.context`), or a served `/file.json`. Auto-resizes via `ResizeObserver`.
+WBChart is not positioned as a universal replacement. It is designed for
+Vue applications that want both low-friction data sources and an unrestricted
+ECharts escape hatch.
 
-**Who's it for?** Dashboards, analytics views, reports, and any app that needs charts without per-chart config boilerplate.
+---
+
+## What is WBChart?
+
+A source-first **Vue 3 plugin**, distributed as `@wbc-ui/chart`, that registers
+one component, **`<WBChart>`**, wrapping **Apache ECharts**. WBChart works
+standalone and gains WBC layout composition when `@wbc-ui/core` is present.
+
+| Piece | Role |
+|---|---|
+| `<WBChart :src="…">` | Data in — chart out |
+| `<WBChart :options="…">` | Full ECharts option object, passed straight through |
+| `theme` | ECharts theme name or theme definition object |
+| Resize observer | The chart re-fits its container automatically |
+
+The instance is created on mount, disposed on unmount, and re-initialised when `theme` changes — so it does not leak canvases across route changes.
 
 ---
 
 ## Usage Examples
 
-### Level 1 — Key-value → bar chart
+### Level 1 — Key-value → chart
+
 ```html
-<WBChart :src="{ Mon: 120, Tue: 200, Wed: 150, Thu: 80, Fri: 70 }" style="height: 350px;" />
+<WBChart :src="{ Mon: 120, Tue: 200, Wed: 150, Thu: 80, Fri: 70 }" />
 ```
 
-### Level 2 — Typed data
+### Level 2 — A full ECharts config
+
 ```html
-<WBChart :src="{ type: 'line', data: { Jan: 820, Feb: 932, Mar: 901, Apr: 934 } }" style="height: 350px;" />
+<WBChart
+  :options="{
+    tooltip: {},
+    xAxis: { type: 'category', data: ['A','B','C'] },
+    yAxis: { type: 'value' },
+    series: [{ type: 'line', data: [5, 20, 36], smooth: true }]
+  }"
+  theme="dark"
+/>
 ```
 
 ### Level 3 — Inside a WBC tree, styled
-```html
-<WBC :item="{
-  comp: 'WBChart',
-  options: {
-    style: { height: '400px' },
-    props: {
-      src: { type: 'pie', data: { Chrome: 60, Firefox: 20, Safari: 15, Edge: 5 } },
-      wbcObj: { default_0: '<~VCard,blue lighten-5 pa-4>', default_1: 'h3__Browser share|blue darken-1' }
-    }
-  }
-}" />
+
+```javascript
+{
+  comp: 'VCard',
+  options: { props: { elevation: 2 }, class: 'pa-4' },
+  items: [
+    'h3__Quarterly revenue',
+    { comp: 'WBChart', options: { props: { src: './revenue.json' } } }
+  ]
+}
 ```
 
 ---
 
-## 🚀 Try it in 30 seconds
+## Props
 
-```bash
-# Live interactive lab — paste any data, see the chart render
-open https://chart2.wbc-ui.com
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | Object \| String | `{}` | Data source — object, JSON string, GeoJSON object, or a URL to fetch. |
+| `options` | Object | `null` | ECharts option configuration, passed through unmodified. |
+| `theme` | String \| Object | `null` | ECharts theme name or theme definition. Changing it re-initialises the chart. |
+| `initOptions` | Object | `{}` | Initialization options such as `renderer: 'svg'`. |
+| `updateOptions` | Object | merge | Options forwarded to `setOption`. |
+| `autoresize` | Boolean \| Object | `true` | Resize observation with optional throttle and callback. |
+| `loading` | Boolean | `false` | Controls the ECharts loading overlay. |
+| `loadingOptions` | Object | `{}` | Loading-effect customization. |
+| `fetchOptions` | Object | `{}` | Request options for URL sources. |
+| `ariaLabel` | String | `null` | Explicit accessible chart name; the container otherwise receives a safe fallback. |
+| `wbcObj` | Object | `{}` | WBC composition merged after the built-in `default_main` chart slot. Extra keys decorate it; `default_main` replaces it. |
+
+### Compose the chart with `wbcObj`
+
+When `@wbc-ui/core` is registered before WBChart, `wbcObj` can render WBC
+content around the ECharts container:
+
+```vue
+<WBChart
+  :src="{ Jan: 120, Feb: 180, Mar: 155 }"
+  :wbc-obj="{
+    default_0: '<~VCard,pa-5 bg-blue-lighten-5>',
+    default_1: 'h3__Revenue overview|text-primary',
+    default_z: 'p__The chart is the default_main item.|text-caption'
+  }"
+/>
 ```
 
-> Explore every input shape at **[chart2.wbc-ui.com](https://chart2.wbc-ui.com)** — paste data, switch chart types, copy the snippet back to your project.
+WBChart builds `{ default_main: chartVNode, ...wbcObj }`. Therefore an explicit
+`wbcObj.default_main` intentionally replaces the chart with any WBC-renderable
+string, descriptor, array, or component. In replacement mode ECharts is not
+initialized and `getChartInstance()` returns `null`. Without WBC Core, WBChart
+uses its standalone chart path and ignores `wbcObj`.
+
+> **GeoJSON point data and the `world` map:** When `src` is a GeoJSON FeatureCollection containing Point features, the component renders a scatter series on a `geo` chart with `map: 'world'`. ECharts does not bundle map data — the host application must register the map before mounting the component:
+> ```js
+> import * as echarts from 'echarts';
+> import worldGeoJSON from './assets/world.json';
+> echarts.registerMap('world', worldGeoJSON);
+> ```
+> Without this, the geo background will render empty.
 
 ---
 
@@ -122,112 +200,131 @@ open https://chart2.wbc-ui.com
 
 ### Prerequisites
 
-- **Node.js** ≥ 18 · **Vue 2.7.x** (Vue 3 tracked as `@wbc-ui/chart3`)
-- **[`echarts`](https://www.npmjs.com/package/echarts)** ≥ 5 (the charting engine)
-- **[`@wbc-ui/core2`](https://www.npmjs.com/package/@wbc-ui/core2)** — optional; only needed for `wbcObj` wrapping / local-file loading
+- **Node.js** ≥ 18
+- **Vue 3.5+** and **Apache ECharts 6.1+** — peer dependencies
 
-### npm (recommended)
+### npm
 
 ```bash
-npm install @wbc-ui/chart2 echarts
+npm install @wbc-ui/chart echarts
 
-# Peer dependencies — install once per project
-npm install vue@^2.7.16
-# Optional, for WBC integration:
-npm install @wbc-ui/core2
+# Vue is also a peer dependency
+npm install vue@^3.5.0
 ```
 
 ### Yarn / pnpm
 
 ```bash
-yarn add @wbc-ui/chart2 echarts vue@^2.7.16
-pnpm add @wbc-ui/chart2 echarts vue@^2.7.16
+yarn add @wbc-ui/chart echarts vue@^3.5.0
+pnpm add @wbc-ui/chart echarts vue@^3.5.0
 ```
 
-### Vue 2 plugin registration
+### Peer dependencies
+
+| Package | Required? | Notes |
+|---|---|---|
+| `@wbc-ui/core` (`^3.0.0-rc.1`) | optional | Enables `wbcObj` composition and WBC-aware local-file resolution. |
+| `echarts` (`^6.1.0`) | **required** | Visualization engine controlled by the host. |
+| `vue` (`^3.5.0`) | **required** | Vue 3 runtime. |
+
+Externalized, not bundled: `echarts` — a UMD consumer must provide a global `echarts`.
+
+### Vue 3 plugin registration
 
 ```javascript
-// main.js
-import Vue from 'vue';
-import WBChartPlugin from '@wbc-ui/chart2';
-Vue.use(WBChartPlugin);
-// Optional — register @wbc-ui/core2 first for wbcObj + local-file loading:
-// import wbcCore from '@wbc-ui/core2';
-// Vue.use(wbcCore, { context: require.context('./src', true, /\.json$/) });
-// Use <WBChart :src="..."> anywhere in your app.
+import { createApp } from 'vue';
+import WBChart from '@wbc-ui/chart';
+import App from './App.vue';
+
+const app = createApp(App);
+app.use(WBChart);
+app.mount('#app');
+```
+
+`install` is idempotent per app.
+
+For WBC layouts, install `@wbc-ui/core` and call `app.use(WBCCore)` before
+`app.use(WBChart)`.
+
+### Named imports
+
+```javascript
+import { WBChart } from '@wbc-ui/chart';
 ```
 
 ### Troubleshooting common install errors
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Chart doesn't render | No height on the element | ECharts needs a height: `style="height: 400px;"`. |
-| `Cannot find module 'echarts'` | `echarts` is a peer dep, not bundled | `npm install echarts@^5`. |
-| `WBC is not registered` (using `wbcObj`) | `@wbc-ui/core2` not registered | `Vue.use(wbcCore)` before `Vue.use(WBChartPlugin)`. |
-| Local `./file.json` won't load | `require.context` not provided to core2 | `Vue.use(wbcCore, { context: require.context('./src', true, /\.json$/) })`. |
-
-For worked examples, see [chart2.wbc-ui.com](https://chart2.wbc-ui.com).
+| `<WBChart>` renders as an unknown element | Plugin not installed on this app | Call `app.use(WBChart)`. |
+| Chart doesn't resize with the window | The observed element was replaced after mount | Re-key the component so it remounts with its new container. |
+| Data loads but nothing draws | `src` resolved to a shape the resolver can't map | Pass an explicit `options` object instead. |
 
 ---
 
 ## ⚡ The Component Under the Hood
 
-<details>
-<summary>Mermaid diagram (interactive fallback)</summary>
-<p align="center">
-  <img src="./assets/mermaid-under-the-hood.png"
-       alt="Component architecture"
-       width="680"/>
-</p>
-</details>
-
-- **Polymorphic inference**: `src` is analyzed at runtime. Simple KV pairs become bar charts, structured objects map to specific types, and full configs pass through.
-- **Auto-fetching**: Pass a URL or relative JSON file, and the component fetches and parses it asynchronously.
-- **Responsive by default**: Integrated `ResizeObserver` automatically redraws the chart when the container bounds change.
-
----
-
-## 💎 Free vs Pro
-
-> **`@wbc-ui/chart2` is open-source and a complete charting component today** — every input shape, all ECharts chart types, themes, responsive resize, and WBC integration are free. The Pro lane follows the same open-core tiering as the underlying [`@wbc-ui/core2`](https://www.npmjs.com/package/@wbc-ui/core2) engine.
-
-| Capability | Free | Pro |
-|---|---|---|
-| Polymorphic `src` (config / KV / typed / GeoJSON / URL / file) | ✅ Full | ✅ Full |
-| All ECharts chart types + themes + responsive resize | ✅ Full | ✅ Full |
-| WBC integration (`wbcObj`) | ✅ | ✅ |
-| Depth / item caps on the rendered WBC tree | core2 free caps | ∞ (via core2 Pro) |
-| Advanced engine hooks & headless extraction | — | ✅ (via core2 Pro) |
-
-👉 **[Compare in detail →](https://wbc-ui.com/free-vs-pro)** · **[Buy Pro →](https://wbc-ui.com/pricing)**
+- Registers exactly one component: **`WBChart`**
+- Inherits `WBC.methods` from the installed core component when present
+- Creates the ECharts instance on **mount**, disposes it on **unmount**
+- A **ResizeObserver** keeps the chart fitted to its container
+- Changing `theme` disposes and re-initialises — themes are baked at instance creation in ECharts
 
 ---
 
 ## 🌐 Ecosystem
 
-`@wbc-ui/chart2` is a sibling package in the **@wbc-ui** monorepo. Every package is published to npm and shares the same versioning line.
-
-| Package | What it adds | Status |
-|---|---|---|
-| [`@wbc-ui/core2`](https://www.npmjs.com/package/@wbc-ui/core2) | "UI as Data" engine — the foundation | 🟢 GA |
-| [`@wbc-ui/code2`](https://www.npmjs.com/package/@wbc-ui/code2) | JSON-driven code editor + live run | 🟢 GA |
-| **[`@wbc-ui/chart2`](https://www.npmjs.com/package/@wbc-ui/chart2)** | **ECharts integration** *(this package)* | 🟢 GA |
-| [`@wbc-ui/dataviewer2`](https://www.npmjs.com/package/@wbc-ui/dataviewer2) | JSON / data-table explorer | 🟢 GA |
-| [`@wbc-ui/latex2`](https://www.npmjs.com/package/@wbc-ui/latex2) | LaTeX math rendering | 🟢 GA |
-| [`@wbc-ui/mermaid2`](https://www.npmjs.com/package/@wbc-ui/mermaid2) | Diagram-as-code rendering | 🟢 GA |
-| [`@wbc-ui/alert2`](https://www.npmjs.com/package/@wbc-ui/alert2) | Notification / toast system | 🟢 GA |
-| [`@wbc-ui/press2`](https://www.npmjs.com/package/@wbc-ui/press2) | Markdown-driven docs engine | 🟢 GA |
+| Package | What it adds |
+|---|---|
+| `@wbc-ui/core` | Optional declarative WBC layout composition |
+| `@wbc-ui/code` | Code editor + Prism highlighting |
+| `@wbc-ui/latex` | KaTeX math rendering |
+| `@wbc-ui/mermaid` | Diagram-as-code rendering |
+| `@wbc-ui/alert` | Floating debug / alert panel |
+| `@wbc-ui/dataviewer` | JSON / data-table explorer |
 
 ---
 
 ## Build artifacts
 
-| Format | File |
+| Field | Path |
 |---|---|
-| ESM | `dist/chart2.es.js` |
-| UMD | `dist/chart2.umd.js` |
+| `module` (ESM) | `dist/chart3.es.js` |
+| `main` (UMD/CJS) | `dist/chart3.umd.cjs` |
+
+Published files: `dist/`, declarations, release notes, `README.md`, and `LICENSE`.
 
 ---
+
+## Exports
+
+| Export | Kind | Purpose |
+|---|---|---|
+| `WBChart` | component | The ECharts rendering component. |
+
+Default export: `{ install }`.
+
+---
+
+## 🛡️ B1 non-regression guard
+
+A test in `src/tests/B1_guard.test.js` walks every source file and fails on any **bare `h('Capitalized')` call** — the Vue 3 inert-element trap:
+
+```javascript
+h('WBC', { ... })       // emit <wbc>, component never mounts — BUG
+h(resolveDynamicComponent('WBC'), { ... })  // correct
+```
+
+The guard runs as part of `npm test` (vitest). The allow-list is EMPTY — wb-chart's sole B1 site (WBChart.vue:350) was live and is now fixed. Any new bare `h('Capitalized')` call in this package is a regression. If a future change needs one, **add an entry to `ALLOW_LIST` in the test file with the reason inline.**
+
+## Documentation
+
+Visit [chart.wbc-ui.com](https://chart.wbc-ui.com) for the Vue 3 documentation,
+live demos, usage cases, and the Interactive Lab.
+
+- [Interactive Lab safety](https://chart.wbc-ui.com/guide/lab-safety)
+- [Release readiness](https://chart.wbc-ui.com/release/readiness)
+- [Issues and feedback](https://github.com/wbc-ui/chart/issues)
 
 ## 📄 License
 
