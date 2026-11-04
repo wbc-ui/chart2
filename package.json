@@ -1,6 +1,6 @@
 {
   "name": "@wbc-ui/chart",
-  "version": "3.0.0-rc.2",
+  "version": "3.0.0-rc.3",
   "description": "Source-first Apache ECharts component for Vue 3 with object, remote JSON, GeoJSON, and optional WBC composition",
   "license": "MIT",
   "publishConfig": {
@@ -36,7 +36,7 @@
     "MIGRATION.md"
   ],
   "peerDependencies": {
-    "@wbc-ui/core": "^3.0.0-rc.1",
+    "@wbc-ui/core": "^3.0.0-rc.3",
     "echarts": "^6.1.0",
     "vue": "^3.5.0"
   },

@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-<a href="https://www.npmjs.com/package/@wbc-ui/chart/v/3.0.0-rc.1"><img src="https://img.shields.io/badge/npm-3.0.0--rc.1-1976D2" alt="npm version"></a>
+<a href="https://www.npmjs.com/package/@wbc-ui/chart/v/3.0.0-rc.3"><img src="https://img.shields.io/badge/npm-3.0.0--rc.1-1976D2" alt="npm version"></a>
 <img src="https://img.shields.io/badge/license-MIT-blue" alt="license">
 <img src="https://img.shields.io/badge/vue-3.5%2B-42b883" alt="vue">
 <a href="https://chart.wbc-ui.com"><img src="https://img.shields.io/badge/docs-Interactive_Lab-0F766E" alt="documentation"></a>
@@ -12,7 +12,7 @@
 
 ---
 
-> **Release candidate:** `3.0.0-rc.1` is ready for public evaluation. Review
+> **Release candidate:** `3.0.0-rc.3` is ready for public evaluation. Review
 > the [release gates](https://chart.wbc-ui.com/release/readiness) before adopting
 > it as an unreviewed production dependency.
 
@@ -223,7 +223,7 @@ pnpm add @wbc-ui/chart echarts vue@^3.5.0
 
 | Package | Required? | Notes |
 |---|---|---|
-| `@wbc-ui/core` (`^3.0.0-rc.1`) | optional | Enables `wbcObj` composition and WBC-aware local-file resolution. |
+| `@wbc-ui/core` (`^3.0.0-rc.3`) | optional | Enables `wbcObj` composition and WBC-aware local-file resolution. |
 | `echarts` (`^6.1.0`) | **required** | Visualization engine controlled by the host. |
 | `vue` (`^3.5.0`) | **required** | Vue 3 runtime. |
 

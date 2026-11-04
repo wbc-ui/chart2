@@ -2,6 +2,10 @@
 
 All notable changes to `@wbc-ui/chart` are documented here.
 
+## 3.0.0-rc.3
+
+- Coordinated WBC v3 release-candidate alignment and refreshed public documentation.
+
 ## 3.0.0-rc.2
 
 - Version bump for coordinated WBC v3 release candidate (npm `next`).
@@ -20,4 +24,3 @@ All notable changes to `@wbc-ui/chart` are documented here.
 - Added bounded, reusable GeoJSON map registration.
 - Added the public source-first positioning, comparison guidance, release-candidate notice, and Interactive Lab safety contract.
 - Declared public npm access and the canonical documentation homepage.
-
